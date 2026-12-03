@@ -10,7 +10,7 @@ def fibonacci_original(rank):
     return values[rank]
 
 
-def fibonacci(rank):
+def fibonacci_new_prev(rank):
     rank = int(rank)
 
     if rank < 0:
@@ -23,3 +23,29 @@ def fibonacci(rank):
         a, b = b, a + b
 
     return a
+
+
+
+
+def fibonacci(rank: int | str) -> int:
+    """Return the Fibonacci number at a non-negative rank."""
+
+    # Validate input type
+    if isinstance(rank, bool) or not isinstance(rank, (int, str)):
+        raise TypeError("rank must be an integer or an integer string")
+
+    # Convert string inputs
+    if isinstance(rank, str):
+        rank = int(rank)
+
+    # Validate input value
+    if rank < 0:
+        raise ValueError("rank must be non-negative")
+
+    # Compute the Fibonacci number
+    current, following = 0, 1
+
+    for _ in range(rank):
+        current, following = following, current + following
+
+    return current
